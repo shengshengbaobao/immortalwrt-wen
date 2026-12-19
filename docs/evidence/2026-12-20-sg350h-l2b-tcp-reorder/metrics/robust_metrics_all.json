@@ -1,0 +1,1055 @@
+[
+ {
+  "pkts": 6775,
+  "bytes": 87694954,
+  "dur": 9.1241,
+  "mbps": 76.89,
+  "max_payload": 22208,
+  "cats": {
+   "cont": {
+    "pkts": 6711,
+    "pct": 99.06,
+    "bytes": 86689246
+   },
+   "jump": {
+    "pkts": 53,
+    "pct": 0.78,
+    "bytes": 902028
+   },
+   "late_new": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   },
+   "dup": {
+    "pkts": 11,
+    "pct": 0.16,
+    "bytes": 103680
+   }
+  },
+  "non_cont_pct": 0.94,
+  "span_bytes": 87607784,
+  "missing_bytes": 16510,
+  "holes": 53,
+  "data_coverage_pct": 99.9812,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "111.8.9.229",
+  "sport": 65499,
+  "dst": "192.168.1.45",
+  "dport": 53340
+ },
+ {
+  "pkts": 5826,
+  "bytes": 73370874,
+  "dur": 9.0817,
+  "mbps": 64.63,
+  "max_payload": 22208,
+  "cats": {
+   "cont": {
+    "pkts": 5783,
+    "pct": 99.26,
+    "bytes": 72783986
+   },
+   "jump": {
+    "pkts": 35,
+    "pct": 0.6,
+    "bytes": 548024
+   },
+   "late_new": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   },
+   "dup": {
+    "pkts": 8,
+    "pct": 0.14,
+    "bytes": 38864
+   }
+  },
+  "non_cont_pct": 0.74,
+  "span_bytes": 73343308,
+  "missing_bytes": 11298,
+  "holes": 35,
+  "data_coverage_pct": 99.9846,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "111.8.9.229",
+  "sport": 65499,
+  "dst": "192.168.1.45",
+  "dport": 53320
+ },
+ {
+  "pkts": 5341,
+  "bytes": 67283342,
+  "dur": 9.066,
+  "mbps": 59.37,
+  "max_payload": 22090,
+  "cats": {
+   "cont": {
+    "pkts": 5321,
+    "pct": 99.63,
+    "bytes": 66952550
+   },
+   "jump": {
+    "pkts": 19,
+    "pct": 0.36,
+    "bytes": 329404
+   },
+   "late_new": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   },
+   "dup": {
+    "pkts": 1,
+    "pct": 0.02,
+    "bytes": 1388
+   }
+  },
+  "non_cont_pct": 0.37,
+  "span_bytes": 67287524,
+  "missing_bytes": 5570,
+  "holes": 19,
+  "data_coverage_pct": 99.9917,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "111.8.9.229",
+  "sport": 65499,
+  "dst": "192.168.1.45",
+  "dport": 53318
+ },
+ {
+  "pkts": 4968,
+  "bytes": 62356696,
+  "dur": 9.0434,
+  "mbps": 55.16,
+  "max_payload": 22208,
+  "cats": {
+   "cont": {
+    "pkts": 4928,
+    "pct": 99.19,
+    "bytes": 61856724
+   },
+   "jump": {
+    "pkts": 29,
+    "pct": 0.58,
+    "bytes": 441496
+   },
+   "late_new": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   },
+   "dup": {
+    "pkts": 11,
+    "pct": 0.22,
+    "bytes": 58476
+   }
+  },
+  "non_cont_pct": 0.81,
+  "span_bytes": 62307320,
+  "missing_bytes": 9100,
+  "holes": 29,
+  "data_coverage_pct": 99.9854,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "111.8.9.229",
+  "sport": 65499,
+  "dst": "192.168.1.45",
+  "dport": 53362
+ },
+ {
+  "pkts": 4642,
+  "bytes": 57147518,
+  "dur": 9.0036,
+  "mbps": 50.78,
+  "max_payload": 21770,
+  "cats": {
+   "cont": {
+    "pkts": 4604,
+    "pct": 99.18,
+    "bytes": 56608786
+   },
+   "jump": {
+    "pkts": 23,
+    "pct": 0.5,
+    "bytes": 353768
+   },
+   "late_new": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   },
+   "dup": {
+    "pkts": 15,
+    "pct": 0.32,
+    "bytes": 184964
+   }
+  },
+  "non_cont_pct": 0.82,
+  "span_bytes": 56968634,
+  "missing_bytes": 6080,
+  "holes": 23,
+  "data_coverage_pct": 99.9893,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "111.8.9.229",
+  "sport": 65499,
+  "dst": "192.168.1.45",
+  "dport": 53360
+ },
+ {
+  "pkts": 4182,
+  "bytes": 49677978,
+  "dur": 9.1465,
+  "mbps": 43.45,
+  "max_payload": 22090,
+  "cats": {
+   "cont": {
+    "pkts": 4137,
+    "pct": 98.92,
+    "bytes": 49129070
+   },
+   "jump": {
+    "pkts": 31,
+    "pct": 0.74,
+    "bytes": 487956
+   },
+   "late_new": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   },
+   "dup": {
+    "pkts": 14,
+    "pct": 0.33,
+    "bytes": 60952
+   }
+  },
+  "non_cont_pct": 1.08,
+  "span_bytes": 49625164,
+  "missing_bytes": 8138,
+  "holes": 31,
+  "data_coverage_pct": 99.9836,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "111.8.9.229",
+  "sport": 65499,
+  "dst": "192.168.1.45",
+  "dport": 53348
+ },
+ {
+  "pkts": 3879,
+  "bytes": 43313120,
+  "dur": 9.1024,
+  "mbps": 38.07,
+  "max_payload": 22154,
+  "cats": {
+   "cont": {
+    "pkts": 3854,
+    "pct": 99.36,
+    "bytes": 42920934
+   },
+   "jump": {
+    "pkts": 24,
+    "pct": 0.62,
+    "bytes": 390978
+   },
+   "late_new": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   },
+   "dup": {
+    "pkts": 1,
+    "pct": 0.03,
+    "bytes": 1208
+   }
+  },
+  "non_cont_pct": 0.64,
+  "span_bytes": 43319480,
+  "missing_bytes": 7568,
+  "holes": 24,
+  "data_coverage_pct": 99.9825,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "111.8.9.229",
+  "sport": 65499,
+  "dst": "192.168.1.45",
+  "dport": 53328
+ },
+ {
+  "pkts": 3694,
+  "bytes": 43058910,
+  "dur": 9.0434,
+  "mbps": 38.09,
+  "max_payload": 21720,
+  "cats": {
+   "cont": {
+    "pkts": 3675,
+    "pct": 99.49,
+    "bytes": 42784026
+   },
+   "jump": {
+    "pkts": 18,
+    "pct": 0.49,
+    "bytes": 273436
+   },
+   "late_new": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   },
+   "dup": {
+    "pkts": 1,
+    "pct": 0.03,
+    "bytes": 1448
+   }
+  },
+  "non_cont_pct": 0.51,
+  "span_bytes": 43062700,
+  "missing_bytes": 5238,
+  "holes": 18,
+  "data_coverage_pct": 99.9878,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "111.8.9.229",
+  "sport": 65499,
+  "dst": "192.168.1.45",
+  "dport": 53364
+ },
+ {
+  "pkts": 1669,
+  "bytes": 32398632,
+  "dur": 14.3335,
+  "mbps": 18.08,
+  "max_payload": 63712,
+  "cats": {
+   "cont": {
+    "pkts": 1640,
+    "pct": 98.26,
+    "bytes": 31133128
+   },
+   "jump": {
+    "pkts": 28,
+    "pct": 1.68,
+    "bytes": 1264104
+   },
+   "late_new": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   },
+   "dup": {
+    "pkts": 1,
+    "pct": 0.06,
+    "bytes": 1400
+   }
+  },
+  "non_cont_pct": 1.74,
+  "span_bytes": 32407688,
+  "missing_bytes": 10456,
+  "holes": 28,
+  "data_coverage_pct": 99.9677,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "192.168.1.45",
+  "sport": 40630,
+  "dst": "192.168.1.1",
+  "dport": 44671
+ },
+ {
+  "pkts": 1658,
+  "bytes": 29268960,
+  "dur": 13.7018,
+  "mbps": 17.09,
+  "max_payload": 63712,
+  "cats": {
+   "cont": {
+    "pkts": 1632,
+    "pct": 98.43,
+    "bytes": 28177168
+   },
+   "jump": {
+    "pkts": 26,
+    "pct": 1.57,
+    "bytes": 1091792
+   },
+   "late_new": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   },
+   "dup": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   }
+  },
+  "non_cont_pct": 1.57,
+  "span_bytes": 29280008,
+  "missing_bytes": 11048,
+  "holes": 26,
+  "data_coverage_pct": 99.9623,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "192.168.1.45",
+  "sport": 40608,
+  "dst": "192.168.1.1",
+  "dport": 44671
+ },
+ {
+  "pkts": 1426,
+  "bytes": 27836512,
+  "dur": 14.2459,
+  "mbps": 15.63,
+  "max_payload": 63712,
+  "cats": {
+   "cont": {
+    "pkts": 1399,
+    "pct": 98.11,
+    "bytes": 26576752
+   },
+   "jump": {
+    "pkts": 27,
+    "pct": 1.89,
+    "bytes": 1259760
+   },
+   "late_new": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   },
+   "dup": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   }
+  },
+  "non_cont_pct": 1.89,
+  "span_bytes": 27846488,
+  "missing_bytes": 9976,
+  "holes": 27,
+  "data_coverage_pct": 99.9642,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "192.168.1.45",
+  "sport": 40626,
+  "dst": "192.168.1.1",
+  "dport": 44671
+ },
+ {
+  "pkts": 1775,
+  "bytes": 20737888,
+  "dur": 13.2822,
+  "mbps": 12.49,
+  "max_payload": 63712,
+  "cats": {
+   "cont": {
+    "pkts": 1749,
+    "pct": 98.54,
+    "bytes": 20104976
+   },
+   "jump": {
+    "pkts": 25,
+    "pct": 1.41,
+    "bytes": 632144
+   },
+   "late_new": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   },
+   "dup": {
+    "pkts": 1,
+    "pct": 0.06,
+    "bytes": 768
+   }
+  },
+  "non_cont_pct": 1.46,
+  "span_bytes": 20744048,
+  "missing_bytes": 6928,
+  "holes": 25,
+  "data_coverage_pct": 99.9666,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "192.168.1.45",
+  "sport": 40612,
+  "dst": "192.168.1.1",
+  "dport": 44671
+ },
+ {
+  "pkts": 909,
+  "bytes": 1308960,
+  "dur": 0.0208,
+  "mbps": 504.3,
+  "max_payload": 1440,
+  "cats": {
+   "cont": {
+    "pkts": 124,
+    "pct": 13.64,
+    "bytes": 178560
+   },
+   "jump": {
+    "pkts": 180,
+    "pct": 19.8,
+    "bytes": 259200
+   },
+   "late_new": {
+    "pkts": 605,
+    "pct": 66.56,
+    "bytes": 871200
+   },
+   "dup": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   }
+  },
+  "non_cont_pct": 86.36,
+  "span_bytes": 1308960,
+  "missing_bytes": 0,
+  "holes": 0,
+  "data_coverage_pct": 100.0,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "113.219.235.50",
+  "sport": 80,
+  "dst": "192.168.1.45",
+  "dport": 60792
+ },
+ {
+  "pkts": 500,
+  "bytes": 720000,
+  "dur": 0.0252,
+  "mbps": 228.33,
+  "max_payload": 1440,
+  "cats": {
+   "cont": {
+    "pkts": 472,
+    "pct": 94.4,
+    "bytes": 679680
+   },
+   "jump": {
+    "pkts": 1,
+    "pct": 0.2,
+    "bytes": 1440
+   },
+   "late_new": {
+    "pkts": 27,
+    "pct": 5.4,
+    "bytes": 38880
+   },
+   "dup": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   }
+  },
+  "non_cont_pct": 5.6,
+  "span_bytes": 2314080,
+  "missing_bytes": 1594080,
+  "holes": 6,
+  "data_coverage_pct": 31.1139,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "113.219.235.50",
+  "sport": 80,
+  "dst": "192.168.1.45",
+  "dport": 60790
+ },
+ {
+  "pkts": 420,
+  "bytes": 604480,
+  "dur": 0.0149,
+  "mbps": 325.49,
+  "max_payload": 1440,
+  "cats": {
+   "cont": {
+    "pkts": 415,
+    "pct": 98.81,
+    "bytes": 597280
+   },
+   "jump": {
+    "pkts": 5,
+    "pct": 1.19,
+    "bytes": 7200
+   },
+   "late_new": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   },
+   "dup": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   }
+  },
+  "non_cont_pct": 1.19,
+  "span_bytes": 725760,
+  "missing_bytes": 121280,
+  "holes": 5,
+  "data_coverage_pct": 83.2892,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "113.219.235.50",
+  "sport": 80,
+  "dst": "192.168.1.45",
+  "dport": 60804
+ },
+ {
+  "pkts": 349,
+  "bytes": 502560,
+  "dur": 0.0208,
+  "mbps": 193.24,
+  "max_payload": 1440,
+  "cats": {
+   "cont": {
+    "pkts": 348,
+    "pct": 99.71,
+    "bytes": 501120
+   },
+   "jump": {
+    "pkts": 1,
+    "pct": 0.29,
+    "bytes": 1440
+   },
+   "late_new": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   },
+   "dup": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   }
+  },
+  "non_cont_pct": 0.29,
+  "span_bytes": 567360,
+  "missing_bytes": 64800,
+  "holes": 1,
+  "data_coverage_pct": 88.5787,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "113.219.235.50",
+  "sport": 80,
+  "dst": "192.168.1.45",
+  "dport": 60778
+ },
+ {
+  "pkts": 341,
+  "bytes": 491040,
+  "dur": 0.0196,
+  "mbps": 199.97,
+  "max_payload": 1440,
+  "cats": {
+   "cont": {
+    "pkts": 337,
+    "pct": 98.83,
+    "bytes": 485280
+   },
+   "jump": {
+    "pkts": 2,
+    "pct": 0.59,
+    "bytes": 2880
+   },
+   "late_new": {
+    "pkts": 2,
+    "pct": 0.59,
+    "bytes": 2880
+   },
+   "dup": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   }
+  },
+  "non_cont_pct": 1.17,
+  "span_bytes": 839520,
+  "missing_bytes": 348480,
+  "holes": 3,
+  "data_coverage_pct": 58.4906,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "113.219.235.50",
+  "sport": 80,
+  "dst": "192.168.1.45",
+  "dport": 60756
+ },
+ {
+  "pkts": 273,
+  "bytes": 392384,
+  "dur": 0.0197,
+  "mbps": 159.14,
+  "max_payload": 1440,
+  "cats": {
+   "cont": {
+    "pkts": 258,
+    "pct": 94.51,
+    "bytes": 371520
+   },
+   "jump": {
+    "pkts": 2,
+    "pct": 0.73,
+    "bytes": 2880
+   },
+   "late_new": {
+    "pkts": 13,
+    "pct": 4.76,
+    "bytes": 17984
+   },
+   "dup": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   }
+  },
+  "non_cont_pct": 5.49,
+  "span_bytes": 2102400,
+  "missing_bytes": 1710016,
+  "holes": 4,
+  "data_coverage_pct": 18.6636,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "113.219.235.50",
+  "sport": 80,
+  "dst": "192.168.1.45",
+  "dport": 60820
+ },
+ {
+  "pkts": 319,
+  "bytes": 459360,
+  "dur": 0.0151,
+  "mbps": 242.89,
+  "max_payload": 1440,
+  "cats": {
+   "cont": {
+    "pkts": 49,
+    "pct": 15.36,
+    "bytes": 70560
+   },
+   "jump": {
+    "pkts": 79,
+    "pct": 24.76,
+    "bytes": 113760
+   },
+   "late_new": {
+    "pkts": 191,
+    "pct": 59.87,
+    "bytes": 275040
+   },
+   "dup": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   }
+  },
+  "non_cont_pct": 84.64,
+  "span_bytes": 542880,
+  "missing_bytes": 83520,
+  "holes": 19,
+  "data_coverage_pct": 84.6154,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "113.219.235.50",
+  "sport": 80,
+  "dst": "192.168.1.45",
+  "dport": 60784
+ },
+ {
+  "pkts": 119,
+  "bytes": 171360,
+  "dur": 0.0121,
+  "mbps": 113.63,
+  "max_payload": 1440,
+  "cats": {
+   "cont": {
+    "pkts": 31,
+    "pct": 26.05,
+    "bytes": 44640
+   },
+   "jump": {
+    "pkts": 24,
+    "pct": 20.17,
+    "bytes": 34560
+   },
+   "late_new": {
+    "pkts": 64,
+    "pct": 53.78,
+    "bytes": 92160
+   },
+   "dup": {
+    "pkts": 0,
+    "pct": 0.0,
+    "bytes": 0
+   }
+  },
+  "non_cont_pct": 73.95,
+  "span_bytes": 192960,
+  "missing_bytes": 21600,
+  "holes": 4,
+  "data_coverage_pct": 88.806,
+  "file": "evidence_20261220/cap_1797698764.pcap",
+  "src": "113.219.235.50",
+  "sport": 80,
+  "dst": "192.168.1.45",
+  "dport": 60768
+ },
+ {
+  "pkts": 69949,
+  "bytes": 101401355,
+  "dur": 1.5,
+  "mbps": 540.82,
+  "max_payload": 1452,
+  "cats": {
+   "cont": {
+    "pkts": 10642,
+    "pct": 15.21,
+    "bytes": 15402074
+   },
+   "jump": {
+    "pkts": 13785,
+    "pct": 19.71,
+    "bytes": 19986685
+   },
+   "late_new": {
+    "pkts": 41170,
+    "pct": 58.86,
+    "bytes": 59747412
+   },
+   "dup": {
+    "pkts": 4352,
+    "pct": 6.22,
+    "bytes": 6265184
+   }
+  },
+  "non_cont_pct": 84.79,
+  "span_bytes": 95195703,
+  "missing_bytes": 59532,
+  "holes": 8,
+  "data_coverage_pct": 99.9375,
+  "file": "evidence_20261220/sample_win_single.pcap",
+  "src": "120.226.195.56",
+  "sport": 443,
+  "dst": "192.168.1.140",
+  "dport": 8575
+ },
+ {
+  "pkts": 41152,
+  "bytes": 59709454,
+  "dur": 1.1626,
+  "mbps": 410.85,
+  "max_payload": 1452,
+  "cats": {
+   "cont": {
+    "pkts": 29017,
+    "pct": 70.51,
+    "bytes": 42090788
+   },
+   "jump": {
+    "pkts": 2952,
+    "pct": 7.17,
+    "bytes": 4285136
+   },
+   "late_new": {
+    "pkts": 8915,
+    "pct": 21.66,
+    "bytes": 12944394
+   },
+   "dup": {
+    "pkts": 268,
+    "pct": 0.65,
+    "bytes": 389136
+   }
+  },
+  "non_cont_pct": 29.49,
+  "span_bytes": 59568460,
+  "missing_bytes": 248142,
+  "holes": 18,
+  "data_coverage_pct": 99.5834,
+  "file": "evidence_20261220/sample_win_multi.pcap",
+  "src": "120.226.195.56",
+  "sport": 443,
+  "dst": "192.168.1.140",
+  "dport": 2482
+ },
+ {
+  "pkts": 20906,
+  "bytes": 30337227,
+  "dur": 1.16,
+  "mbps": 209.23,
+  "max_payload": 1452,
+  "cats": {
+   "cont": {
+    "pkts": 3730,
+    "pct": 17.84,
+    "bytes": 5405859
+   },
+   "jump": {
+    "pkts": 4039,
+    "pct": 19.32,
+    "bytes": 5859372
+   },
+   "late_new": {
+    "pkts": 10152,
+    "pct": 48.56,
+    "bytes": 14740472
+   },
+   "dup": {
+    "pkts": 2985,
+    "pct": 14.28,
+    "bytes": 4331524
+   }
+  },
+  "non_cont_pct": 82.16,
+  "span_bytes": 26073947,
+  "missing_bytes": 68244,
+  "holes": 15,
+  "data_coverage_pct": 99.7383,
+  "file": "evidence_20261220/sample_win_multi.pcap",
+  "src": "120.226.195.56",
+  "sport": 443,
+  "dst": "192.168.1.140",
+  "dport": 2486
+ },
+ {
+  "pkts": 17884,
+  "bytes": 25938981,
+  "dur": 1.1586,
+  "mbps": 179.1,
+  "max_payload": 1452,
+  "cats": {
+   "cont": {
+    "pkts": 3766,
+    "pct": 21.06,
+    "bytes": 5453041
+   },
+   "jump": {
+    "pkts": 3492,
+    "pct": 19.53,
+    "bytes": 5062448
+   },
+   "late_new": {
+    "pkts": 8347,
+    "pct": 46.67,
+    "bytes": 12118672
+   },
+   "dup": {
+    "pkts": 2279,
+    "pct": 12.74,
+    "bytes": 3304820
+   }
+  },
+  "non_cont_pct": 78.94,
+  "span_bytes": 22827277,
+  "missing_bytes": 193116,
+  "holes": 39,
+  "data_coverage_pct": 99.154,
+  "file": "evidence_20261220/sample_win_multi.pcap",
+  "src": "120.226.195.56",
+  "sport": 443,
+  "dst": "192.168.1.140",
+  "dport": 2483
+ },
+ {
+  "pkts": 8713,
+  "bytes": 12635689,
+  "dur": 1.1424,
+  "mbps": 88.48,
+  "max_payload": 1452,
+  "cats": {
+   "cont": {
+    "pkts": 3218,
+    "pct": 36.93,
+    "bytes": 4663657
+   },
+   "jump": {
+    "pkts": 1943,
+    "pct": 22.3,
+    "bytes": 2817272
+   },
+   "late_new": {
+    "pkts": 3508,
+    "pct": 40.26,
+    "bytes": 5090872
+   },
+   "dup": {
+    "pkts": 44,
+    "pct": 0.5,
+    "bytes": 63888
+   }
+  },
+  "non_cont_pct": 63.07,
+  "span_bytes": 12625525,
+  "missing_bytes": 53724,
+  "holes": 10,
+  "data_coverage_pct": 99.5745,
+  "file": "evidence_20261220/sample_win_multi.pcap",
+  "src": "120.226.195.56",
+  "sport": 443,
+  "dst": "192.168.1.140",
+  "dport": 2484
+ },
+ {
+  "pkts": 7506,
+  "bytes": 10881672,
+  "dur": 1.1562,
+  "mbps": 75.29,
+  "max_payload": 1452,
+  "cats": {
+   "cont": {
+    "pkts": 3000,
+    "pct": 39.97,
+    "bytes": 4341724
+   },
+   "jump": {
+    "pkts": 1635,
+    "pct": 21.78,
+    "bytes": 2374020
+   },
+   "late_new": {
+    "pkts": 2857,
+    "pct": 38.06,
+    "bytes": 4145600
+   },
+   "dup": {
+    "pkts": 14,
+    "pct": 0.19,
+    "bytes": 20328
+   }
+  },
+  "non_cont_pct": 60.03,
+  "span_bytes": 10916520,
+  "missing_bytes": 55176,
+  "holes": 10,
+  "data_coverage_pct": 99.4946,
+  "file": "evidence_20261220/sample_win_multi.pcap",
+  "src": "120.226.195.56",
+  "sport": 443,
+  "dst": "192.168.1.140",
+  "dport": 2485
+ },
+ {
+  "pkts": 5041,
+  "bytes": 7306848,
+  "dur": 1.1583,
+  "mbps": 50.46,
+  "max_payload": 1452,
+  "cats": {
+   "cont": {
+    "pkts": 4234,
+    "pct": 83.99,
+    "bytes": 6135084
+   },
+   "jump": {
+    "pkts": 189,
+    "pct": 3.75,
+    "bytes": 274428
+   },
+   "late_new": {
+    "pkts": 608,
+    "pct": 12.06,
+    "bytes": 882816
+   },
+   "dup": {
+    "pkts": 10,
+    "pct": 0.2,
+    "bytes": 14520
+   }
+  },
+  "non_cont_pct": 16.01,
+  "span_bytes": 7302492,
+  "missing_bytes": 10164,
+  "holes": 1,
+  "data_coverage_pct": 99.8608,
+  "file": "evidence_20261220/sample_win_multi.pcap",
+  "src": "120.226.195.56",
+  "sport": 443,
+  "dst": "192.168.1.140",
+  "dport": 2481
+ }
+]

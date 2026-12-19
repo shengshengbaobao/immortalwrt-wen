@@ -1,0 +1,9 @@
+### run1
+单流下载: 449.9 Mbps, 40.9 MB, 约 29450 个 TCP 段
+乱序入队 TCPOFOQueue: +2338  (约 7.9% 的段)
+快速重传 TCPFastRetrans: +0, DSACK-ofo: +0, Timeout: +0
+
+### run2
+单流下载: 457.0 Mbps, 40.9 MB, 约 29450 个 TCP 段
+乱序入队 TCPOFOQueue: +23225  (约 78.9% 的段)
+快速重传 TCPFastRetrans: +12, DSACK-ofo: +0, Timeout: +0

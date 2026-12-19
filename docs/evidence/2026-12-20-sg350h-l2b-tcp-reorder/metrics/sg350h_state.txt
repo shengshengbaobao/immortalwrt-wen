@@ -1,0 +1,46 @@
+########## 测速前 (2026-12-19 20:40:54 CST) ##########
+Warning: Permanently added '192.168.5.1' (ED25519) to the list of known hosts.
+=== date/uptime ===
+Sat Dec 19 20:40:54 CST 2026
+1073.42 2041.60
+=== release ===
+DISTRIB_ID='ZWRT'
+DISTRIB_RELEASE='25.12-SNAPSHOT'
+DISTRIB_REVISION='r0-18b484b'
+DISTRIB_TARGET='zte/zx279133'
+DISTRIB_ARCH='aarch64_cortex-a53'
+DISTRIB_DESCRIPTION='ZWRT 25.12-SNAPSHOT · 2026-12-19 20:29'
+DISTRIB_TAINTS='no-all'
+Linux SG350H 7.3.9 #0 SMP PREEMPT Sat Dec 19 12:05:42 2026 aarch64 GNU/Linux
+earlycon console=ttyAMA0,115200n8 rootfstype=squashfs ro rootwait
+=== l2br ===
+=== ZWRT ZX279133 zfp-l2b Optical L2 Bridge Offload ===
+L2 Bridge Offload  : ppu_armed=1 active_bridges=1 fdb_hw=3/3 wan_port=6 pon_pkts(rx=3758837,tx=836897)
+  L2B Slot[0]      : br-wan (pon.2001 <-> lan1) uni=2001 wire=2001(pass,pcp=0) gem=1035 tcont=1 usch=8 fdb=3/3 hw_gem(tx=197550/896B,rx=1226/1226B)
+=== pon ===
+{"schema_version":2,"driver":{"present":true,"mode":"xgpon","mode_id":7,"onu_state":"O5 (Operation)","onu_state_num":5,"initialized":"1","init_stage":"ready","tx_enabled":"1","rx_los":"0","bosa_opsd":"1","pll_locked":"1","cdr_locked":"1","ds_synced":"1","keys_derived":"1","omci_mic_verified":"1","service_ready":"1","regid_set":"0","loid_auth_status":"","onu_id":"134 (0x086)","onu_id_num":134,"flow_count":2,"eqd":"465038","ploam_rx_cnt":"432","ploam_tx_cnt":"7","last_ploam_id":"0x01","omci_rx_cnt":"180","omci_tx_cnt":"185","fifo_recoveries":"0","omci_fifo_recoveries":0,"deactivate_cnt":"1","disable_sn_cnt":"0","o5_stall_recoveries":0,"ugem_omcc_tx_pkts":0,"irq_cnt":293,"sn_burst_tx_cnt":0,"key_ctrl_rx":4,"key_report_tx":4,"active_tx_path":1,"omci_tx_mode":5,"omci_ik_mode":1,"serdes_sequence":"oem-xgpon","xgmac_sn_reg":"0x464854548e8802f0","sn":"FHTT8E8802F0","loid":"","pon_tag":"5a54454700000000"},"factory":{"param_partition":"mtd4","model":"SG350H","hw_ver":"HV1.0.350H","sn":"STAR15F882C0","vendor_id":"STAR","vssn":"15F882C0","mac":"30:23:cd:f8:82:c0","regid":"0000000000","loid":"","has_loid_password":false},"optical":{"i2c_bus":"0","chip":"GN28L97","calib_bus":0,"calib_chip":"GN28
+=== br-wan ===
+2: lan1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-wan state forwarding priority 32 cost 4 
+3: lan2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-lan state forwarding priority 32 cost 5 
+4: lan3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-lan state forwarding priority 32 cost 5 
+5: lan4: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 master br-lan state disabled priority 32 cost 100 
+16: pon.2001@pon: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br-wan state forwarding priority 32 cost 100 
+=== ethtool eee ===
+EEE Settings for lan1:
+	EEE status: enabled - inactive
+	Tx LPI: disabled
+	Supported EEE link modes:  100baseT/Full 
+	                           1000baseT/Full 
+
+########## 测速后 (2026-12-19 21:00:45 CST) ##########
+Warning: Permanently added '192.168.5.1' (ED25519) to the list of known hosts.
+=== after ===
+Sat Dec 19 21:00:45 CST 2026
+2264.18 4386.94
+=== l2br ===
+=== ZWRT ZX279133 zfp-l2b Optical L2 Bridge Offload ===
+L2 Bridge Offload  : ppu_armed=1 active_bridges=1 fdb_hw=3/3 wan_port=6 pon_pkts(rx=9329176,tx=2440842)
+  L2B Slot[0]      : br-wan (pon.2001 <-> lan1) uni=2001 wire=2001(pass,pcp=0) gem=1035 tcont=1 usch=8 fdb=3/3 hw_gem(tx=1262707/11716B,rx=67042/67042B)
+=== pon brief ===
+{"schema_version":2,"driver":{"present":true,"mode":"xgpon","mode_id":7,"onu_state":"O5 (Operation)","onu_state_num":5,"initialized":"1","init_stage":"ready","tx_enabled":"1","rx_los":"0","bosa_opsd":"1","pll_locked":"1","cdr_locked":"1","ds_synced":"1","keys_derived":"1","omci_mic_verified":"1","service_ready":"1","regid_set":"0","loid_auth_status":"","onu_id":"134 (0x086)","onu_id_num":134,"flow_count":2,"eqd":"465038","ploam_rx_cnt":"908","ploam_tx_cnt":"7","last_ploam_id":"0x01","omci_rx_cnt":"189","omci_tx_cnt":"198","fifo_recoveries":"0","omci_fifo_recoveries":0,"deactivate_cnt":"1","dis
+=== listen 44671 (main router info not here) ===
