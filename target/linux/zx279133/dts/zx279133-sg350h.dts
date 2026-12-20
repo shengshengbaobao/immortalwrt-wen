@@ -20,7 +20,7 @@
 
 	chosen {
 		stdout-path = "serial0:115200n8";
-		bootargs = "console=ttyAMA0,115200n8 earlycon=zteuart,mmio32,0x10d0d000";
+		bootargs = "console=ttyAMA0,115200n8 rdinit=/sbin/init";
 	};
 
 	memory@80000000 {
@@ -135,29 +135,6 @@
 		};
 	};
 
-	/*
-	 * Concatenate the two reclaimable, non-contiguous NAND spans into one
-	 * 211 MiB "ubi" MTD.  kernel1 @ 0x02200000 keeps the pure FIT kernel,
-	 * rootfs / rootfs_data live in UBI volumes on this concatenated device.
-	 */
-	ubi-concat {
-		compatible = "mtd-concat";
-		zte,boot-mode-mask = <0x3>;
-		zte,boot-mode-match = <0x1>;
-		devices = <&ubiconcat0 &ubiconcat1>;
-
-		partitions {
-			compatible = "fixed-partitions";
-			#address-cells = <1>;
-			#size-cells = <1>;
-
-			partition@0 {
-				compatible = "linux,ubi";
-				label = "ubi";
-				reg = <0x00000000 0x0d300000>;
-			};
-		};
-	};
 };
 
 &{/soc} {
@@ -197,12 +174,6 @@
 					read-only;
 				};
 
-				/* Reclaimed OEM kernel0 (32 MiB). */
-				ubiconcat0: partition@200000 {
-					label = "ubiconcat0";
-					reg = <0x00200000 0x02000000>;
-				};
-
 				partition@2200000 {
 					label = "kernel1";
 					reg = <0x02200000 0x02000000>;
@@ -220,9 +191,17 @@
 					read-only;
 				};
 
-				ubiconcat1: partition@4c00000 {
-					label = "ubiconcat1";
-					reg = <0x04c00000 0x0b300000>;
+				/*
+				 * BootWeb v2.0 writes its synthesized UBI (kernel +
+				 * rootfs + rootfs_data volumes) at 0x05800000 and
+				 * expects the kernel to expose that 167 MiB span as a
+				 * single "ubi" partition (the same layout its own
+				 * FIT-FDT patcher would install).
+				 */
+				partition@5800000 {
+					compatible = "linux,ubi";
+					label = "ubi";
+					reg = <0x05800000 0x0a700000>;
 				};
 
 				partition@ff00000 {
@@ -240,14 +219,10 @@
 };
 
 /*
- * Six mux register words (one per pin bank).  GPIO defaults from the
- * zx279133 pinctrl gpio-mux table, with i2c0 (p0-6/7), PWM (p0-9/13),
- * mdio1 (p2-0/1), pon_ben (p2-2) and mdio0 (p2-10/11) overridden.
+ * Deliberately no zte,pinmux-init here: the bootloader already leaves the
+ * correct pinmux (including UART0), and the raw mux writes issued by the
+ * GPIO driver killed the serial console (and i2c0) mid-boot.
  */
-&gpio0 {
-	zte,pinmux-init = <0x37aeb6db 0x012dbd5b 0x00fc17e0
-			   0xaa69b6db 0x00000ffa 0x000000fb>;
-};
 
 &i2c0 {
 	status = "okay";
@@ -351,5 +326,14 @@
 			zte,np-port = <4>;
 			zte,mac-id = <3>;
 		};
+	};
+};
+
+/ {
+	watchdog0: watchdog@14f09000 {
+		compatible = "zte,zx279133-watchdog";
+		reg = <0x0 0x14f09000 0x0 0x1000>;
+		timeout-sec = <60>;
+		status = "okay";
 	};
 };

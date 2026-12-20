@@ -1,0 +1,26 @@
+--- a/drivers/watchdog/Kconfig
++++ b/drivers/watchdog/Kconfig
+@@ -510,6 +510,14 @@
+ 	  Say Y here if you want to include support for the watchdog
+ 	  timer in the Xilinx Zynq.
+ 
++config ZX279133_WATCHDOG
++	tristate "ZTE ZX279133 watchdog"
++	depends on ARM64 || COMPILE_TEST
++	select WATCHDOG_CORE
++	help
++	  Support for the watchdog timer in the ZTE ZX279133 SoC.
++	  The bootloader starts this watchdog; the driver keeps feeding it.
++
+ config 21285_WATCHDOG
+ 	tristate "DC21285 watchdog"
+ 	depends on FOOTBRIDGE
+--- a/drivers/watchdog/Makefile
++++ b/drivers/watchdog/Makefile
+@@ -46,5 +46,6 @@
+ obj-$(CONFIG_AT91SAM9X_WATCHDOG) += at91sam9_wdt.o
+ obj-$(CONFIG_CADENCE_WATCHDOG) += cadence_wdt.o
++obj-$(CONFIG_ZX279133_WATCHDOG) += zx279133_wdt.o
+ obj-$(CONFIG_OMAP_WATCHDOG) += omap_wdt.o
+ obj-$(CONFIG_TWL4030_WATCHDOG) += twl4030_wdt.o
+ obj-$(CONFIG_21285_WATCHDOG) += wdt285.o
