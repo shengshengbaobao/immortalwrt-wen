@@ -1,0 +1,355 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+/dts-v1/;
+
+#include "zx279133.dtsi"
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/leds/common.h>
+
+/ {
+	model = "STAR SG350H";
+	compatible = "star,sg350h", "zte,zx279133";
+
+	aliases {
+		serial0 = &uart0;
+		led-boot = &led_power;
+		led-failsafe = &led_power;
+		led-running = &led_power;
+		led-upgrade = &led_power;
+	};
+
+	chosen {
+		stdout-path = "serial0:115200n8";
+		bootargs = "console=ttyAMA0,115200n8 earlycon=zteuart,mmio32,0x10d0d000";
+	};
+
+	memory@80000000 {
+		device_type = "memory";
+		reg = <0x0 0x80000000 0x0 0x20000000>;
+	};
+
+	reserved-memory {
+		#address-cells = <2>;
+		#size-cells = <2>;
+		ranges;
+
+		woe_rsv: woe-ddr@9a000000 {
+			reg = <0x0 0x9a000000 0x0 0x02000000>;
+			no-map;
+		};
+
+		idm_rsv: idm-dma@9c000000 {
+			compatible = "shared-dma-pool";
+			reg = <0x0 0x9c000000 0x0 0x01000000>;
+			reusable;
+		};
+
+		patch_rsv: patch@9ff70000 {
+			reg = <0x0 0x9ff70000 0x0 0x00090000>;
+			no-map;
+		};
+	};
+
+	/* Denali NAND clocks are fixed by the boot firmware. */
+	nand_wclk: clock-nand-wclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <25000000>;
+		clock-output-names = "nand_wclk";
+	};
+
+	nand_xclk: clock-nand-xclk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <100000000>;
+		clock-output-names = "nand_xclk";
+	};
+
+	nand_ecc_clk: clock-nand-ecc-clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <100000000>;
+		clock-output-names = "nand_ecc_clk";
+	};
+
+	/*
+	 * Front-panel lamps, all active low.  GPIO line numbers below are
+	 * offsets into the single 72-line gpio0 controller (bank * 16 + line);
+	 * they correspond to gpio0.13 / gpio3.15 / gpio2.2 / gpio1.8 / gpio2.3 /
+	 * gpio2.6 in the vendor (per-bank) GPIO numbering.
+	 */
+	leds {
+		compatible = "gpio-leds";
+
+		led_power: led-power {
+			gpios = <&gpio0 13 GPIO_ACTIVE_LOW>;
+			color = <LED_COLOR_ID_GREEN>;
+			function = LED_FUNCTION_POWER;
+			default-state = "on";
+		};
+
+		led_pon: led-pon {
+			gpios = <&gpio0 63 GPIO_ACTIVE_LOW>;
+			color = <LED_COLOR_ID_GREEN>;
+			function = "pon";
+			linux,default-trigger = "pon0-registration";
+		};
+
+		led_los: led-los {
+			gpios = <&gpio0 34 GPIO_ACTIVE_LOW>;
+			color = <LED_COLOR_ID_RED>;
+			function = "los";
+			linux,default-trigger = "pon0-los";
+		};
+
+		led_net: led-net {
+			gpios = <&gpio0 24 GPIO_ACTIVE_LOW>;
+			color = <LED_COLOR_ID_GREEN>;
+			function = "net";
+			linux,default-trigger = "pon0-online";
+		};
+
+		led_usb1: led-usb1 {
+			gpios = <&gpio0 35 GPIO_ACTIVE_LOW>;
+			color = <LED_COLOR_ID_GREEN>;
+			function = "usb1";
+			linux,default-trigger = "usbport";
+		};
+
+		led_usb2: led-usb2 {
+			gpios = <&gpio0 38 GPIO_ACTIVE_LOW>;
+			color = <LED_COLOR_ID_GREEN>;
+			function = "usb2";
+			linux,default-trigger = "usbport";
+		};
+	};
+
+	keys {
+		compatible = "gpio-keys";
+
+		button-reset {
+			label = "reset";
+			gpios = <&gpio0 0 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_RESTART>;
+			debounce-interval = <60>;
+		};
+	};
+
+	/*
+	 * Concatenate the two reclaimable, non-contiguous NAND spans into one
+	 * 211 MiB "ubi" MTD.  kernel1 @ 0x02200000 keeps the pure FIT kernel,
+	 * rootfs / rootfs_data live in UBI volumes on this concatenated device.
+	 */
+	ubi-concat {
+		compatible = "mtd-concat";
+		zte,boot-mode-mask = <0x3>;
+		zte,boot-mode-match = <0x1>;
+		devices = <&ubiconcat0 &ubiconcat1>;
+
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			partition@0 {
+				compatible = "linux,ubi";
+				label = "ubi";
+				reg = <0x00000000 0x0d300000>;
+			};
+		};
+	};
+};
+
+&{/soc} {
+	boot_ctrl: syscon@10e10170 {
+		compatible = "zxic,boot-ctrl", "syscon";
+		reg = <0x0 0x10e10170 0x0 0x4>;
+	};
+
+	nand: nand-controller@1000000 {
+		compatible = "zxic,zx-denali-nand", "denali,denali-nand-dt";
+		reg = <0x0 0x01000000 0x0 0x80000>,
+		      <0x0 0x01080000 0x0 0x80000>;
+		reg-names = "denali_reg", "nand_data";
+		interrupts = <GIC_SPI 0 IRQ_TYPE_LEVEL_HIGH>;
+		clocks = <&nand_wclk>, <&nand_xclk>, <&nand_ecc_clk>;
+		clock-names = "nand", "nand_x", "ecc";
+		bbt-use-ram;
+		nand-ecc-strength-mask = <0x300000>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+		zte,boot-mode-mask = <0x3>;
+		zte,boot-mode-match = <0x1>;
+		status = "okay";
+
+		nand@0 {
+			reg = <0>;
+			nand-ecc-step-size = <512>;
+
+			partitions {
+				compatible = "fixed-partitions";
+				#address-cells = <1>;
+				#size-cells = <1>;
+
+				partition@0 {
+					label = "boot";
+					reg = <0x00000000 0x00200000>;
+					read-only;
+				};
+
+				/* Reclaimed OEM kernel0 (32 MiB). */
+				ubiconcat0: partition@200000 {
+					label = "ubiconcat0";
+					reg = <0x00200000 0x02000000>;
+				};
+
+				partition@2200000 {
+					label = "kernel1";
+					reg = <0x02200000 0x02000000>;
+				};
+
+				partition@4200000 {
+					label = "others";
+					reg = <0x04200000 0x00600000>;
+					read-only;
+				};
+
+				partition@4800000 {
+					label = "parameter tags";
+					reg = <0x04800000 0x00400000>;
+					read-only;
+				};
+
+				ubiconcat1: partition@4c00000 {
+					label = "ubiconcat1";
+					reg = <0x04c00000 0x0b300000>;
+				};
+
+				partition@ff00000 {
+					label = "GN25L95_datas";
+					reg = <0x0ff00000 0x00100000>;
+					read-only;
+				};
+			};
+		};
+	};
+};
+
+&uart0 {
+	status = "okay";
+};
+
+/*
+ * Six mux register words (one per pin bank).  GPIO defaults from the
+ * zx279133 pinctrl gpio-mux table, with i2c0 (p0-6/7), PWM (p0-9/13),
+ * mdio1 (p2-0/1), pon_ben (p2-2) and mdio0 (p2-10/11) overridden.
+ */
+&gpio0 {
+	zte,pinmux-init = <0x37aeb6db 0x012dbd5b 0x00fc17e0
+			   0xaa69b6db 0x00000ffa 0x000000fb>;
+};
+
+&i2c0 {
+	status = "okay";
+
+	pon_bosa: pon-frontend@51 {
+		compatible = "semtech,gn28l97";
+		reg = <0x51>;
+		/* Vendor SG350H: gpio0.9 drives BOSA TX power, gpio2.1 is RX_SD. */
+		tx-power-gpios = <&gpio0 9 GPIO_ACTIVE_LOW>;
+		rx-sd-gpios = <&gpio0 33 GPIO_ACTIVE_LOW>;
+	};
+};
+
+&pon {
+	pon-frontend = <&pon_bosa>;
+	status = "okay";
+};
+
+&usb0 {
+	status = "okay";
+};
+
+&usb1 {
+	status = "okay";
+};
+
+&eth {
+	status = "okay";
+	memory-region = <&idm_rsv>, <&woe_rsv>;
+
+	/* MDIO0: three internal 1G PHYs (lan2..lan4). */
+	mdio {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		gephy1: ethernet-phy@b {
+			compatible = "ethernet-phy-ieee802.3-c22";
+			reg = <11>;
+		};
+
+		gephy2: ethernet-phy@c {
+			compatible = "ethernet-phy-ieee802.3-c22";
+			reg = <12>;
+		};
+
+		gephy3: ethernet-phy@d {
+			compatible = "ethernet-phy-ieee802.3-c22";
+			reg = <13>;
+		};
+	};
+
+	/* MDIO1: external MaxLinear GPY211C 2.5G PHY (lan1). */
+	mdio1 {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		gpy211c: ethernet-phy@7 {
+			compatible = "ethernet-phy-ieee802.3-c22";
+			reg = <7>;
+			zte,led0-active-low;
+		};
+	};
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@0 {
+			reg = <0>;
+			label = "lan1";
+			phy-mode = "2500base-x";
+			phy-handle = <&gpy211c>;
+			zte,np-port = <5>;
+			zte,mac-id = <0>;
+			zte,is-xmac;
+		};
+
+		port@1 {
+			reg = <1>;
+			label = "lan2";
+			phy-mode = "gmii";
+			phy-handle = <&gephy1>;
+			zte,np-port = <2>;
+			zte,mac-id = <1>;
+		};
+
+		port@2 {
+			reg = <2>;
+			label = "lan3";
+			phy-mode = "gmii";
+			phy-handle = <&gephy2>;
+			zte,np-port = <3>;
+			zte,mac-id = <2>;
+		};
+
+		port@3 {
+			reg = <3>;
+			label = "lan4";
+			phy-mode = "gmii";
+			phy-handle = <&gephy3>;
+			zte,np-port = <4>;
+			zte,mac-id = <3>;
+		};
+	};
+};

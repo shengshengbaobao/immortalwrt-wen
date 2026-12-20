@@ -25,6 +25,9 @@ if [ -z "$equip" ]; then
 	zte,g7615av5)
 		uci -q set pon.line0_omci.equipment_id='G7615AV5'
 		;;
+	star,sg350h)
+		uci -q set pon.line0_omci.equipment_id='SG350H'
+		;;
 	*)
 		uci -q set pon.line0_omci.equipment_id='G7615AV5'
 		;;

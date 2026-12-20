@@ -81,6 +81,11 @@
 			#clock-cells = <1>;
 		};
 
+		pinctrl: pinctrl@10e20000 {
+			compatible = "zte,zx279133-pinctrl";
+			reg = <0x0 0x10e20000 0x0 0x1000>;
+		};
+
 		lsp0crpm: clock-controller@10d00000 {
 			compatible = "zte,zx279132-lsp0crpm";
 			reg = <0x0 0x10d00000 0x0 0x1000>;
@@ -184,9 +189,11 @@
 			      <0x0 0x15400000 0x0 0x500000>,
 			      <0x0 0x14f01000 0x0 0x001000>,
 			      <0x0 0x14f05000 0x0 0x001000>,
-			      <0x0 0x10e10000 0x0 0x001000>;
+			      <0x0 0x10e10000 0x0 0x001000>,
+			      <0x0 0x14f02000 0x0 0x001000>;
 			reg-names = "nppt", "pps", "xpcs", "serdes",
-				    "gephy", "mdio", "ssp0", "topcrm";
+				    "gephy", "mdio", "ssp0", "topcrm",
+				    "mdio1";
 			interrupts = <GIC_SPI 1 IRQ_TYPE_LEVEL_HIGH>,
 				     <GIC_SPI 172 IRQ_TYPE_LEVEL_HIGH>;
 			interrupt-names = "idm", "woe0_tx";
@@ -197,7 +204,8 @@
 				 <&topcrm 0x40>, <&topcrm 0x41>, <&topcrm 0x42>,
 				 <&topcrm 0x43>, <&topcrm 0x44>, <&topcrm 0x45>,
 				 <&topcrm 0x46>, <&topcrm 0x47>, <&topcrm 0x48>,
-				 <&topcrm 0x49>, <&topcrm 0x4a>;
+				 <&topcrm 0x49>, <&topcrm 0x4a>,
+				 <&lsp1crpm 0x04>, <&lsp1crpm 0x05>;
 			clock-names = "mdio_wclk", "mdio_pclk",
 				      "ssp0_wclk", "ssp0_pclk",
 				      "pon_serdes_pclk", "gephy_pclk",
@@ -205,7 +213,8 @@
 				      "pon_idm", "pon_tm", "pon_pclk",
 				      "pon_core", "pon_synce", "pon_smac",
 				      "pon_rgmii", "pon_woe0", "pon_woe1",
-				      "pon_1m", "pon_mac";
+				      "pon_1m", "pon_mac",
+				      "mdio1_wclk", "mdio1_pclk";
 			dma-coherent;
 			status = "disabled";
 		};

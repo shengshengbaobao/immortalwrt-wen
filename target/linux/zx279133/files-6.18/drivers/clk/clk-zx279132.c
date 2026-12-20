@@ -318,6 +318,8 @@ static void __init zx279132_lsp1_clocks_init(struct device_node *np)
 
 	/* Ensure MDIO0 reset is deasserted and MDC divider = 40 (2.5 MHz) */
 	writel(0x0001381b, base + 0x04);
+	/* Same setup for the secondary MDIO1 controller */
+	writel(0x0001381b, base + 0x08);
 	/* Ensure SSP0 reset is deasserted, clocks enabled, div = 3 (25 MHz) */
 	writel(0x3010181b, base + 0x14);
 

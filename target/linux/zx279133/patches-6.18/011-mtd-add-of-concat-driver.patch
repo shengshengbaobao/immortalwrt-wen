@@ -1,0 +1,29 @@
+--- a/drivers/mtd/Kconfig
++++ b/drivers/mtd/Kconfig
+@@ -215,6 +215,15 @@
+ 	  entity. This allows for the creation of partitions larger than
+ 	  the individual physical chips, extending across chip boundaries.
+ 
++config MTD_OF_CONCAT
++	tristate "Device Tree virtual concatenated MTD device"
++	depends on OF
++	help
++	  This driver allows creation of a virtual MTD concat device from
++	  Device Tree nodes with compatible = "mtd-concat", concatenating
++	  multiple underlying MTD devices or partitions into a single master
++	  MTD device without requiring MTD_PARTITIONED_MASTER.
++
+ source "drivers/mtd/chips/Kconfig"
+ 
+ source "drivers/mtd/maps/Kconfig"
+--- a/drivers/mtd/Makefile
++++ b/drivers/mtd/Makefile
+@@ -34,5 +34,8 @@
+ obj-$(CONFIG_MTD_UBI)		+= ubi/
+ obj-$(CONFIG_MTD_HYPERBUS)	+= hyperbus/
+ 
++# Composite DT concat driver must initialize after underlying MTD drivers.
++obj-$(CONFIG_MTD_OF_CONCAT)	+= mtd_of_concat.o
++
+ # Composite drivers must be loaded last
+ obj-y				+= composite/

@@ -73,22 +73,23 @@ static inline void set_clr_bits(void __iomem *reg, u32 set, u32 clr)
 
 static int zx279132_mdio_read(struct mii_bus *bus, int addr, int reg)
 {
-	struct zx279132_eth *eth = bus->priv;
+	struct zx279132_mdio_ctx *ctx = bus->priv;
+	struct zx279132_eth *eth = ctx->eth;
 	u32 stat, val;
 	int ret;
 
 	mutex_lock(&eth->mdio_lock);
-	writel(0, eth->mdio + MDIO_CMD);
-	writel(0, eth->mdio + MDIO_STAT);
-	writel(0, eth->mdio + MDIO_ADDR);
+	writel(0, ctx->base + MDIO_CMD);
+	writel(0, ctx->base + MDIO_STAT);
+	writel(0, ctx->base + MDIO_ADDR);
 	writel(0x5800U | ((addr & 0x1fU) << 5) | (reg & 0x1fU),
-	       eth->mdio + MDIO_CMD);
+	       ctx->base + MDIO_CMD);
 
-	ret = readl_poll_timeout(eth->mdio + MDIO_STAT, stat, stat & 1U,
+	ret = readl_poll_timeout(ctx->base + MDIO_STAT, stat, stat & 1U,
 				 5, 20000);
-	val = readl(eth->mdio + MDIO_RDATA) & 0xffffU;
-	writel(0, eth->mdio + MDIO_STAT);
-	writel(readl(eth->mdio + MDIO_CMD) & ~0x4000U, eth->mdio + MDIO_CMD);
+	val = readl(ctx->base + MDIO_RDATA) & 0xffffU;
+	writel(0, ctx->base + MDIO_STAT);
+	writel(readl(ctx->base + MDIO_CMD) & ~0x4000U, ctx->base + MDIO_CMD);
 	mutex_unlock(&eth->mdio_lock);
 
 	return ret ? ret : (int)val;
@@ -96,25 +97,59 @@ static int zx279132_mdio_read(struct mii_bus *bus, int addr, int reg)
 
 static int zx279132_mdio_write(struct mii_bus *bus, int addr, int reg, u16 val)
 {
-	struct zx279132_eth *eth = bus->priv;
+	struct zx279132_mdio_ctx *ctx = bus->priv;
+	struct zx279132_eth *eth = ctx->eth;
 	u32 stat;
 	int ret;
 
 	mutex_lock(&eth->mdio_lock);
-	writel(0, eth->mdio + MDIO_CMD);
-	writel(0, eth->mdio + MDIO_STAT);
-	writel(0, eth->mdio + MDIO_ADDR);
-	writel(val, eth->mdio + MDIO_WDATA);
+	writel(0, ctx->base + MDIO_CMD);
+	writel(0, ctx->base + MDIO_STAT);
+	writel(0, ctx->base + MDIO_ADDR);
+	writel(val, ctx->base + MDIO_WDATA);
 	writel(0x5400U | ((addr & 0x1fU) << 5) | (reg & 0x1fU),
-	       eth->mdio + MDIO_CMD);
+	       ctx->base + MDIO_CMD);
 
-	ret = readl_poll_timeout(eth->mdio + MDIO_STAT, stat, stat & 1U,
+	ret = readl_poll_timeout(ctx->base + MDIO_STAT, stat, stat & 1U,
 				 5, 20000);
-	writel(0, eth->mdio + MDIO_STAT);
-	writel(readl(eth->mdio + MDIO_CMD) & ~0x4000U, eth->mdio + MDIO_CMD);
+	writel(0, ctx->base + MDIO_STAT);
+	writel(readl(ctx->base + MDIO_CMD) & ~0x4000U, ctx->base + MDIO_CMD);
 	mutex_unlock(&eth->mdio_lock);
 
 	return ret;
+}
+
+static struct mii_bus *zx279132_mdio_bus_alloc(struct zx279132_eth *eth,
+					       struct zx279132_mdio_ctx *ctx,
+					       void __iomem *base,
+					       struct device_node *np,
+					       const char *name)
+{
+	struct mii_bus *bus;
+	int ret;
+
+	ctx->eth = eth;
+	ctx->base = base;
+
+	bus = devm_mdiobus_alloc(eth->dev);
+	if (!bus)
+		return ERR_PTR(-ENOMEM);
+
+	bus->name = "zx279132-mdio";
+	bus->read = zx279132_mdio_read;
+	bus->write = zx279132_mdio_write;
+	bus->priv = ctx;
+	bus->parent = eth->dev;
+	snprintf(bus->id, MII_BUS_ID_SIZE, "%s-%s", dev_name(eth->dev), name);
+
+	ret = of_mdiobus_register(bus, np);
+	if (ret) {
+		dev_err(eth->dev, "%s of_mdiobus_register failed: %d\n",
+			name, ret);
+		return ERR_PTR(ret);
+	}
+
+	return bus;
 }
 
 static int zx279132_mdio_register(struct zx279132_eth *eth)
@@ -143,27 +178,26 @@ static int zx279132_mdio_register(struct zx279132_eth *eth)
 		msleep(150);
 	}
 
-	bus = devm_mdiobus_alloc(eth->dev);
-	if (!bus) {
-		of_node_put(mdio_np);
-		return -ENOMEM;
-	}
-
-	bus->name = "zx279132-mdio0";
-	bus->read = zx279132_mdio_read;
-	bus->write = zx279132_mdio_write;
-	bus->priv = eth;
-	bus->parent = eth->dev;
-	snprintf(bus->id, MII_BUS_ID_SIZE, "%s-mdio0", dev_name(eth->dev));
-
-	ret = of_mdiobus_register(bus, mdio_np);
+	bus = zx279132_mdio_bus_alloc(eth, &eth->mdio0_ctx, eth->mdio,
+				      mdio_np, "mdio0");
 	of_node_put(mdio_np);
-	if (ret) {
-		dev_err(eth->dev, "of_mdiobus_register failed: %d\n", ret);
-		return ret;
+	if (IS_ERR(bus))
+		return PTR_ERR(bus);
+	eth->mii = bus;
+
+	/* Optional second MDIO controller (external 2.5G PHYs such as GPY211C) */
+	if (eth->mdio1) {
+		mdio_np = of_get_child_by_name(eth->dev->of_node, "mdio1");
+		if (!mdio_np)
+			return 0;
+		bus = zx279132_mdio_bus_alloc(eth, &eth->mdio1_ctx, eth->mdio1,
+					      mdio_np, "mdio1");
+		of_node_put(mdio_np);
+		if (IS_ERR(bus))
+			return PTR_ERR(bus);
+		eth->mii1 = bus;
 	}
 
-	eth->mii = bus;
 	return 0;
 }
 
@@ -2504,6 +2538,24 @@ static int zx279132_detect_rtl822x_sds_mode(struct phy_device *phydev, int speed
 				       ZX_RTL822X_SDS_SGMII;
 }
 
+static bool zx279132_phy_is_gpy(struct phy_device *phydev)
+{
+	return phydev && ((phydev->phy_id & 0xffffff00U) == 0x67c9de00U);
+}
+
+static int zx279132_port_sds_mode(struct zx279132_port *zp,
+				  struct phy_device *phydev)
+{
+	if (zx279132_phy_is_gpy(phydev)) {
+		/* mxl-gpy selects the host-side SerDes mode from the link speed */
+		return (phydev->interface == PHY_INTERFACE_MODE_SGMII) ?
+		       ZX_RTL822X_SDS_SGMII : ZX_RTL822X_SDS_2500BASEX;
+	}
+
+	return zx279132_detect_rtl822x_sds_mode(phydev, zp->speed,
+						zp->cur_sds_mode);
+}
+
 static bool zx279132_port_pcs_up(struct zx279132_port *zp, u32 *raw_sts)
 {
 	struct zx279132_eth *eth = zp->eth;
@@ -2536,16 +2588,18 @@ static void zx279132_xmac_apply_link(struct zx279132_port *zp,
 	int speed = (phydev->speed == SPEED_UNKNOWN) ? SPEED_1000 : phydev->speed;
 	int duplex = (phydev->duplex == DUPLEX_UNKNOWN) ? DUPLEX_FULL : phydev->duplex;
 	bool pcs_up = zx279132_port_pcs_up(zp, NULL);
+	bool is_gpy = zx279132_phy_is_gpy(phydev);
 
-	opt = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x697a);
-	if (opt >= 0 && (opt & 0x3f) != 0) {
-		zx279132_rtl822x_serdes_setup(phydev, false);
-		msleep(20);
-		force_reconfig = true;
+	if (!is_gpy) {
+		opt = phy_read_mmd(phydev, MDIO_MMD_VEND1, 0x697a);
+		if (opt >= 0 && (opt & 0x3f) != 0) {
+			zx279132_rtl822x_serdes_setup(phydev, false);
+			msleep(20);
+			force_reconfig = true;
+		}
 	}
 
-	sds_mode = zx279132_detect_rtl822x_sds_mode(phydev, phydev->speed,
-						    zp->cur_sds_mode);
+	sds_mode = zx279132_port_sds_mode(zp, phydev);
 
 	if (!force_reconfig &&
 	    zp->cur_sds_mode == sds_mode &&
@@ -2617,8 +2671,7 @@ static void zx279132_xmac_pcs_work(struct work_struct *work)
 		}
 	}
 
-	sds_mode = zx279132_detect_rtl822x_sds_mode(phydev, zp->speed,
-						    zp->cur_sds_mode);
+	sds_mode = zx279132_port_sds_mode(zp, phydev);
 	pcs_up = zx279132_port_pcs_up(zp, &raw_pcs);
 
 	if (sds_mode != zp->cur_sds_mode) {
@@ -3428,7 +3481,8 @@ static int zx279132_open(struct net_device *ndev)
 		}
 		phy_resume(phydev);
 		msleep(20);
-		zx279132_rtl822x_init(phydev);
+		if (!zx279132_phy_is_gpy(phydev))
+			zx279132_rtl822x_init(phydev);
 	} else {
 		phydev = of_phy_connect(ndev, zp->phy_np, zx279132_adjust_link,
 					0, zp->phy_mode);
@@ -3956,6 +4010,9 @@ static int zx279132_eth_probe(struct platform_device *pdev)
 	eth->mdio = devm_platform_ioremap_resource_byname(pdev, "mdio");
 	if (IS_ERR(eth->mdio))
 		return PTR_ERR(eth->mdio);
+	eth->mdio1 = devm_platform_ioremap_resource_byname(pdev, "mdio1");
+	if (IS_ERR(eth->mdio1))
+		eth->mdio1 = NULL;
 	eth->topcrm = zx279132_ioremap_shared_byname(pdev, "topcrm");
 	if (IS_ERR(eth->topcrm))
 		return PTR_ERR(eth->topcrm);

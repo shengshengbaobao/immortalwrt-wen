@@ -1,0 +1,240 @@
+--- a/drivers/net/phy/mxl-gpy.c
++++ b/drivers/net/phy/mxl-gpy.c
+@@ -140,6 +140,8 @@
+ 	u8 fw_minor;
+ 	u32 wolopts;
+ 	u64 rx_errors;
++	unsigned int sgmii_inband_mode;
++	bool sgmii_inband_pending;
+ 
+ 	/* It takes 3 seconds to fully switch out of loopback mode before
+ 	 * it can safely re-enter loopback mode. Record the time when
+@@ -337,6 +339,26 @@
+ 
+ static int gpy_config_init(struct phy_device *phydev)
+ {
++	int ret;
++
++	if (device_property_read_bool(&phydev->mdio.dev, "zte,led0-active-low")) {
++		u16 led_cfg = FIELD_PREP(VSPEC1_LED_CON,
++					 VSPEC1_LED_LINK10 |
++					 VSPEC1_LED_LINK100 |
++					 VSPEC1_LED_LINK1000 |
++					 VSPEC1_LED_LINK2500) |
++			      FIELD_PREP(VSPEC1_LED_PULSE,
++					 VSPEC1_LED_TXACT | VSPEC1_LED_RXACT);
++
++		ret = phy_write_mmd(phydev, MDIO_MMD_VEND1, VSPEC1_LED(0),
++				    led_cfg);
++		if (ret < 0)
++			return ret;
++		ret = phy_write(phydev, PHY_LED, 0xff00);
++		if (ret < 0)
++			return ret;
++	}
++
+ 	/* Count MDI RX errors (SymbolErrorDuringCarrier) */
+ 	return phy_write(phydev, PHY_ERRCNT,
+ 			 FIELD_PREP(PHY_ERRCNT_SEL, PHY_ERRCNT_SEL_RXERR));
+@@ -584,6 +606,7 @@
+ 
+ static int gpy_update_interface(struct phy_device *phydev)
+ {
++	struct gpy_priv *priv = phydev->priv;
+ 	int ret;
+ 
+ 	/* Interface mode is fixed for USXGMII and integrated PHY */
+@@ -597,6 +620,8 @@
+ 	switch (phydev->speed) {
+ 	case SPEED_2500:
+ 		phydev->interface = PHY_INTERFACE_MODE_2500BASEX;
++		if (priv)
++			priv->sgmii_inband_pending = false;
+ 		ret = phy_modify_mmd(phydev, MDIO_MMD_VEND1, VSPEC1_SGMII_CTRL,
+ 				     VSPEC1_SGMII_CTRL_ANEN, 0);
+ 		if (ret < 0) {
+@@ -610,6 +635,17 @@
+ 	case SPEED_100:
+ 	case SPEED_10:
+ 		phydev->interface = PHY_INTERFACE_MODE_SGMII;
++		if (priv && priv->sgmii_inband_pending) {
++			ret = phy_modify_mmd(phydev, MDIO_MMD_VEND1,
++					     VSPEC1_SGMII_CTRL,
++					     VSPEC1_SGMII_ANEN_ANRS,
++					     (priv->sgmii_inband_mode ==
++					      LINK_INBAND_DISABLE) ? 0 :
++					     VSPEC1_SGMII_ANEN_ANRS);
++			if (ret < 0)
++				return ret;
++			priv->sgmii_inband_pending = false;
++		}
+ 		break;
+ 	}
+ 
+@@ -1068,6 +1104,23 @@
+ 
+ static int gpy_config_inband(struct phy_device *phydev, unsigned int modes)
+ {
++	struct gpy_priv *priv = phydev->priv;
++
++	/*
++	 * Clearing SGMII in-band signalling while copper link is down wedges
++	 * the host SerDes state machine on GPY211C (FW 8.111).  Defer the
++	 * change until copper link-up, where gpy_update_interface() reapplies
++	 * it.
++	 */
++	if (priv && !phydev->link) {
++		priv->sgmii_inband_mode = modes;
++		priv->sgmii_inband_pending = true;
++		return 0;
++	}
++
++	if (priv)
++		priv->sgmii_inband_pending = false;
++
+ 	return phy_modify_mmd(phydev, MDIO_MMD_VEND1, VSPEC1_SGMII_CTRL,
+ 			      VSPEC1_SGMII_ANEN_ANRS,
+ 			      (modes == LINK_INBAND_DISABLE) ? 0 :
+@@ -1099,6 +1152,22 @@
+ 	stats->rx_errors = priv->rx_errors;
+ }
+ 
++static int gpy_soft_reset(struct phy_device *phydev)
++{
++	struct gpy_priv *priv = phydev->priv;
++	int ret;
++
++	if (priv)
++		priv->sgmii_inband_pending = false;
++
++	/* Never assert RESET while PDOWN is set after suspend/resume. */
++	ret = phy_clear_bits(phydev, MII_BMCR, BMCR_PDOWN);
++	if (ret < 0)
++		return ret;
++
++	return genphy_soft_reset(phydev);
++}
++
+ static struct phy_driver gpy_drivers[] = {
+ 	{
+ 		PHY_ID_MATCH_MODEL(PHY_ID_GPY2xx),
+@@ -1106,6 +1175,7 @@
+ 		.get_features	= genphy_c45_pma_read_abilities,
+ 		.config_init	= gpy_config_init,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
+ 		.suspend	= genphy_suspend,
+@@ -1133,6 +1203,7 @@
+ 		.get_features	= genphy_c45_pma_read_abilities,
+ 		.config_init	= gpy_config_init,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
+ 		.suspend	= genphy_suspend,
+@@ -1159,6 +1230,7 @@
+ 		.get_features	= genphy_c45_pma_read_abilities,
+ 		.config_init	= gpy_config_init,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
+ 		.suspend	= genphy_suspend,
+@@ -1186,6 +1258,7 @@
+ 		.get_features	= genphy_c45_pma_read_abilities,
+ 		.config_init	= gpy21x_config_init,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
+ 		.suspend	= genphy_suspend,
+@@ -1212,6 +1285,7 @@
+ 		.get_features	= genphy_c45_pma_read_abilities,
+ 		.config_init	= gpy21x_config_init,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
+ 		.suspend	= genphy_suspend,
+@@ -1241,6 +1315,7 @@
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.suspend	= genphy_suspend,
+ 		.resume		= genphy_resume,
+ 		.config_aneg	= gpy_config_aneg,
+@@ -1265,6 +1340,7 @@
+ 		.get_features	= genphy_c45_pma_read_abilities,
+ 		.config_init	= gpy21x_config_init,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
+ 		.suspend	= genphy_suspend,
+@@ -1292,6 +1368,7 @@
+ 		.get_features	= genphy_c45_pma_read_abilities,
+ 		.config_init	= gpy21x_config_init,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
+ 		.suspend	= genphy_suspend,
+@@ -1318,6 +1395,7 @@
+ 		.get_features	= genphy_c45_pma_read_abilities,
+ 		.config_init	= gpy21x_config_init,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
+ 		.suspend	= genphy_suspend,
+@@ -1344,6 +1422,7 @@
+ 		.get_features	= genphy_c45_pma_read_abilities,
+ 		.config_init	= gpy_config_init,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
+ 		.suspend	= genphy_suspend,
+@@ -1365,6 +1444,7 @@
+ 		.get_features	= genphy_c45_pma_read_abilities,
+ 		.config_init	= gpy_config_init,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
+ 		.suspend	= genphy_suspend,
+@@ -1386,6 +1466,7 @@
+ 		.get_features	= genphy_c45_pma_read_abilities,
+ 		.config_init	= gpy_config_init,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
+ 		.suspend	= genphy_suspend,
+@@ -1407,6 +1488,7 @@
+ 		.get_features	= genphy_c45_pma_read_abilities,
+ 		.config_init	= gpy21x_config_init,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.inband_caps	= gpy_inband_caps,
+ 		.config_inband	= gpy_config_inband,
+ 		.suspend	= genphy_suspend,
+@@ -1433,6 +1515,7 @@
+ 		.get_features	= genphy_c45_pma_read_abilities,
+ 		.config_init	= gpy_config_init,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.suspend	= genphy_suspend,
+ 		.resume		= genphy_resume,
+ 		.config_aneg	= gpy_config_aneg,
+@@ -1457,6 +1540,7 @@
+ 		.get_features	= genphy_c45_pma_read_abilities,
+ 		.config_init	= gpy_config_init,
+ 		.probe		= gpy_probe,
++		.soft_reset	= gpy_soft_reset,
+ 		.suspend	= genphy_suspend,
+ 		.resume		= genphy_resume,
+ 		.config_aneg	= gpy_config_aneg,

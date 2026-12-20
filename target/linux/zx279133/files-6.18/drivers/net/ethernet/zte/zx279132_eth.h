@@ -156,6 +156,11 @@ struct zx279132_idm_rx_desc {
 
 struct zx279132_eth;
 
+struct zx279132_mdio_ctx {
+	struct zx279132_eth *eth;
+	void __iomem *base;
+};
+
 struct zx279132_port {
 	struct zx279132_eth *eth;
 	struct net_device *ndev;
@@ -199,6 +204,9 @@ struct zx279132_eth {
 	struct napi_struct napi;
 	struct hrtimer tx_timer;
 	struct mii_bus *mii;
+	struct mii_bus *mii1;
+	struct zx279132_mdio_ctx mdio0_ctx;
+	struct zx279132_mdio_ctx mdio1_ctx;
 	struct gpio_desc *phy_reset;
 	struct gpio_desc *chip201_reset;
 	bool is_zx279133;
@@ -211,6 +219,7 @@ struct zx279132_eth {
 	void __iomem *serdes;
 	void __iomem *gephy;
 	void __iomem *mdio;
+	void __iomem *mdio1;
 	void __iomem *ssp0;
 	void __iomem *topcrm;
 

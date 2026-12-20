@@ -23,6 +23,12 @@ zte,g7615av5)
 	ucidef_set_led_netdev "wlan" "WLAN" "white:wlan" "phy0-ap0" "link tx rx"
 	ucidef_set_led_usbport "usb" "USB" "green:usb" "usb1-port1" "usb2-port1" "usb3-port1" "usb4-port1"
 	;;
+star,sg350h)
+	# PON/LOS/NET lamps are driven by the xpon LED triggers in the DTS.
+	ucidef_set_led_default "power" "POWER" "green:power" "1"
+	ucidef_set_led_usbport "usb1" "USB1" "green:usb1" "usb1-port1" "usb2-port1"
+	ucidef_set_led_usbport "usb2" "USB2" "green:usb2" "usb3-port1" "usb4-port1"
+	;;
 esac
 
 board_config_flush

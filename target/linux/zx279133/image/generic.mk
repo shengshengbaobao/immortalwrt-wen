@@ -48,3 +48,26 @@ define Device/zte_g7615av5
 	luci-app-zx279133-hw luci-i18n-zx279133-hw-zh-cn
 endef
 TARGET_DEVICES += zte_g7615av5
+
+# STAR SG350H: XGS-PON ONU with 1x 2.5GBase-T (GPY211C on MDIO1) + 3x 1GBase-T,
+# parallel Denali NAND, no WiFi.  The stock zxboot loads the pure FIT image
+# from the bare "kernel1" NAND partition; rootfs/rootfs_data are UBI volumes on
+# the concatenated "ubi" MTD, so no UBI-embedded kernel image is needed.
+define Device/star_sg350h
+  $(call Device/FitImage)
+  DEVICE_VENDOR := STAR
+  DEVICE_MODEL := SG350H
+  SOC := zx279133
+  BLOCKSIZE := 128k
+  PAGESIZE := 2048
+  IMAGES := sysupgrade.bin
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+  DEVICE_PACKAGES += kmod-gpio-button-hotplug $(ZX279133_USB_PACKAGES) \
+	i2c-tools mtd pciutils iperf3 htop \
+	kmod-nft-bridge kmod-nft-offload \
+	kmod-zx279133-xpon airoha-ponctl airoha-pond \
+	luci luci-ssl default-settings-chn luci-i18n-base-zh-cn luci-i18n-firewall-zh-cn \
+	luci-app-pon luci-i18n-pon-zh-cn \
+	luci-app-zx279133-hw luci-i18n-zx279133-hw-zh-cn
+endef
+TARGET_DEVICES += star_sg350h
